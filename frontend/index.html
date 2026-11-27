@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffa5194b-7a07-477f-b884-02672177afea
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalIQ v2 - Camera-AI Signal Retiming</title>
+<link rel="stylesheet" href="/styles/base.css"><link rel="stylesheet" href="/styles/workspace.css"></head><body><div class="wrap">
+<header>
+<h1>Signal<span>IQ</span> v2</h1><div id="connection" class="note" role="status">Connecting to SignalIQ backend…</div>
+<div class="sub">Camera-AI traffic signal retiming for Bengaluru. Real ML vehicle detection on junction footage measures demand; plans are retimed offline at the measured demand level and evaluated in SUMO microscopic simulation against the real Bengaluru Traffic Police fixed-time plans.</div>
+<div><span class="tag">YOLOv4-tiny + D-FINE ensemble detection</span><span class="tag">SUMO + TraCI</span><span class="tag">Webster retiming</span><span class="tag">GA / QIEA offline</span><span class="tag">Real BTP timing plans</span></div>
+</header>
+
+<section id="cam"><h2>1. Camera AI <small>vehicle detection on real Bengaluru junction footage</small></h2>
+<p class="note">Published recorded inference below. Use “Process recorded video” to generate new detector output.</p><div class="card">
+<video controls preload="metadata" src="signaliq_camera_ai_trinity.mp4"></video>
+<div class="note"><span class="pill r">RECORDED</span> &nbsp;Fixed-camera footage of <b>Trinity Circle junction, Bengaluru (2025)</b>, 120 s, 854x480 processed. Source: <a href="https://commons.wikimedia.org/wiki/File:Trinity_circle,_Bangalore_(2025).webm">Wikimedia Commons</a> (Gpkp, CC BY-SA 4.0; resized and annotated). This is not a live feed - no public authorized live Bengaluru traffic CCTV feed could be verified.</div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card stat"><b>1,204</b><i>frames processed (every 3rd of 120 s)</i></div>
+<div class="card stat"><b>9.7</b><i>mean vehicles in view / frame (detector output)</i></div>
+<div class="card stat"><b>18</b><i>peak vehicles in view</i></div>
+</div>
+<div class="card"><h2 style="font-size:15px">Measured demand profile <small>vehicles in view, 10-second bins - detector output, not ground truth</small></h2>
+<canvas id="prof"></canvas>
+<div class="note">The camera sees a real platoon surge: demand swings <b>0.42x to 1.44x</b> around the 2-minute mean. A fixed-time plan cannot react to this; retiming at the measured demand level can.</div></div>
+<div class="note">Model: YOLOv4-tiny (COCO pretrained), OpenCV DNN, CPU. Known limits at 480p: undercounts 2-wheelers; auto-rickshaws map to car/truck classes. Counts are detector output; no surveyed ground truth for this clip.</div>
+<div class="card" style="margin-top:14px"><h2 style="font-size:15px">Ensemble detection <small>YOLOv4-tiny + D-FINE (Keras/TensorFlow), combined - new</small></h2>
+<video controls preload="metadata" src="ensemble_demo.mp4"></video>
+<div class="note"><span class="pill r">RECORDED</span> &nbsp;<span class="pill r">OFFLINE</span> &nbsp;Same recorded Trinity Circle footage, processed offline. The two detectors are complementary on this footage (YOLO covers the open road on the right, D-FINE the dense queue), so the union with duplicate removal (IoU &ge; 0.5) is the honest combined output. Some vehicles remain missed (canopy/occlusion; no COCO auto-rickshaw class).</div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card stat"><b>26.7</b><i>mean vehicles visible / processed frame - ensemble (724 frames)</i></div>
+<div class="card stat"><b>13.1</b><i>mean vehicles visible / processed frame - D-FINE-nano alone</i></div>
+<div class="card stat"><b>2</b><i>detectors combined (YOLOv4-tiny + D-FINE small)</i></div>
+</div>
+<div class="note">Overlay legend: "line-crossings" = counted over the full clip so far, "tracked" = distinct tracks, "visible-now" = vehicles in the current frame. Counts are detector output, <b>not</b> accuracy - no surveyed ground truth exists for this footage.</div>
+</div>
+</div></section>
+
+<section id="loop"><h2>2. Camera-demand retiming <small>camera demand &rarr; offline Webster retiming &rarr; SUMO evaluation</small></h2>
+<div class="flow"><div><span>Camera</span> detects vehicles</div><div>&rarr;</div><div><span>Demand</span> level measured</div><div>&rarr;</div><div><span>Webster</span> retimes greens</div><div>&rarr;</div><div><span>SUMO</span> evaluates wait</div></div>
+<div class="card">
+<table id="adaptive"><thead><tr><th>Junction / camera-observed level</th><th>BTP fixed-time</th><th>Retimed @ camera level</th><th>GA offline plan</th><th>Retimed vs BTP</th></tr></thead><tbody></tbody></table>
+<div class="note">Average vehicle wait (seconds), SUMO, held-out seeds 101-108 - same methodology as the original study. At camera-surge demand Silk Board oversaturates (162-169 s under every plan): retiming cannot create capacity, an honest negative result. The offline GA plan, tuned at design demand, does not adapt to demand shifts; retiming at the camera-measured demand level does.</div>
+</div></section>
+
+<section id="orig"><h2>3. Offline optimization <small>published SignalIQ v1 results, preserved as historical evidence</small></h2>
+<div class="card"><table><thead><tr><th>Junction (design demand)</th><th>BTP fixed (real plan)</th><th>Webster</th><th>Genetic Algorithm</th><th>Quantum-inspired EA</th></tr></thead>
+<tbody>
+<tr><td>Marathahalli Bridge</td><td>45.1 s</td><td>34.4 s</td><td>33.9 s</td><td class="up">32.8 s (-27%)</td></tr>
+<tr><td>Silk Board</td><td>77.8 s</td><td>87.5 s</td><td>69.0 s</td><td class="up">68.4 s (-12%)</td></tr>
+</tbody></table>
+<div class="note">Real BTP phase plans (OpenCity signal-timing data), OpenStreetMap geometry, per-road volumes calibrated estimates. Full provenance in the project report.</div></div></section>
+
+<section id="road"><h2>4. Silk Board service-road segment <small>real OpenStreetMap segment + its actual ramp connection - new, offline</small></h2>
+<div class="card">
+<img src="silkboard_map.png" alt="Silk Board simplified simulation network: original legs in grey, real ramp geometry in blue, added service-road segment in magenta" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#fff">
+<div class="note">Simplified simulation network (schematic, not a full map of the junction). Grey: original simplified approach legs. Blue: ramp with real road geometry - it <b>bypasses the signal</b>, as on the real frontage layout. Magenta: the added service-road segment (real OpenStreetMap "Service Road", one-way, 308 m). Geometry from real OSM node coordinates; provenance and OSM way IDs in the project package.</div>
+<table><thead><tr><th>Silk Board scenario (1800 s, seed 1)</th><th>Avg wait</th><th>Max queue</th><th>Throughput</th></tr></thead>
+<tbody>
+<tr><td>Original 8-edge network (published)</td><td>78.9 s</td><td>164</td><td>1950</td></tr>
+<tr><td>+ ramp chain, no ramp traffic</td><td>75.8 s</td><td>150</td><td>1947</td></tr>
+<tr><td>+ illustrative 15% of N&rarr;E demand via service road (26 vehicles)</td><td>73.7 s</td><td>139</td><td>1910</td></tr>
+</tbody></table>
+<div class="note"><span class="pill r">OFFLINE SIMULATION</span> &nbsp;Adding the network changes simulated outputs even when no vehicles use the new road (same seed, byte-identical route files): the 78.9 &rarr; 75.8 s shift comes from the network addition itself. So no isolated causal benefit of the new road, and no statistical improvement, is established - the 15% split is an illustrative scenario, not a measured real-world share. The original 8-edge network is regenerated separately; new computations are recorded below with their own settings and results.</div>
+</div></section>
+
+<section id="amb"><h2>5. Ambulance priority + queue recovery <small>SUMO simulation prototype - new feature</small></h2>
+<div class="card">
+<div class="flow"><div><span>Detect</span> ambulance approach</div><div>&rarr;</div><div><span>Safe switch</span> 3 s yellow, then green</div><div>&rarr;</div><div><span>Hold</span> until ambulance clears</div><div>&rarr;</div><div><span>Recovery</span> queue-based greens</div><div>&rarr;</div><div><span>Resume</span> normal cycle</div></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card stat"><b>0 s</b><i>ambulance stop at the signal - all 60 priority-mode runs (2 variants x 3 scenarios x 10 seeds); 17-23 s in the 30 baseline runs</i></div>
+<div class="card stat"><b>-40 to -43%</b><i>ambulance travel time vs fixed-time baseline, mean over 10 seeds in each of 3 demand scenarios</i></div>
+<div class="card stat"><b>-0.75 s</b><i>other-traffic avg wait, recovery vs priority-only, heavy asymmetric demand (paired t=-9.6, n=10)</i></div>
+</div>
+<iframe src="ambulance.html" style="width:100%;height:800px;border:1px solid var(--line);border-radius:10px;background:#0b1220;margin-top:14px" title="Ambulance priority simulation replay"></iframe>
+<div class="note"><span class="pill r">PROTOTYPE</span> &nbsp;Synthetic 4-way test junction (not Silk Board / Marathahalli geometry), left-hand traffic, idealized ambulance detection (position trigger, no camera/sensor model), one ambulance per run. Recovery effect is demand-dependent: no measurable difference at balanced or symmetric-heavy demand (t=-1.0 / t=+1.7); consistent improvement under heavy asymmetric demand. Simulation only - not connected to live signals, no on-road trial.</div>
+</div></section>
+
+<section id="live"><h2>6. Live traffic data <small>TomTom Traffic Flow - real API, key required</small></h2>
+<div class="card">
+<div id="tstat" class="note">Connecting to live TomTom traffic service...</div>
+<div id="trows" class="grid g3" style="margin-top:14px"></div>
+<div class="note">Live estimated speed &amp; free-flow speed on the nearest road segment at six verified Bengaluru points (not junction-wide coverage; fetch time shown, TomTom Traffic Flow Segment Data API, free tier). Data: TomTom Traffic Flow Segment Data API, free tier, served through a server-side function (API key stays server-side, never in this page). If the key is not configured yet, the panel says so - nothing is fabricated.</div>
+</div></section>
+
+<section id="prov"><h2>7. Data provenance &amp; honest limits</h2>
+<div class="card"><table><thead><tr><th>Input</th><th>Source</th><th>Type</th></tr></thead><tbody>
+<tr><td>Signal phase plans</td><td>Bengaluru Traffic Police "Signal Timings Data" (OpenCity)</td><td><span class="pill l">measured</span></td></tr>
+<tr><td>Junction geometry</td><td>OpenStreetMap; new Marathahalli model reconstructed from a current snapshot; Silk Board simplified</td><td><span class="pill r">measured / derived</span></td></tr>
+<tr><td>Per-road volumes</td><td>Calibrated from police green allocation</td><td><span class="pill r">estimated</span></td></tr>
+<tr><td>Camera footage</td><td>Wikimedia Commons, Trinity Circle Bengaluru (2025)</td><td><span class="pill r">recorded</span></td></tr>
+<tr><td>Vehicle detection</td><td>YOLOv4-tiny, COCO pretrained</td><td><span class="pill l">real ML inference</span></td></tr>
+<tr><td>Ensemble detection</td><td>YOLOv4-tiny + D-FINE (Keras/TensorFlow), COCO pretrained</td><td><span class="pill l">real ML inference</span></td></tr>
+<tr><td>Silk Board service road + ramp</td><td>OpenStreetMap real node geometry (simplified elsewhere)</td><td><span class="pill l">measured</span></td></tr>
+<tr><td>Live speeds</td><td>TomTom Traffic API (when key configured)</td><td><span class="pill l">live</span></td></tr>
+</tbody></table>
+<div class="note">Not claimed: live CCTV access (no verified public authorized feed), surveyed vehicle counts for the footage, per-class mix from the small detector. Simulation results are SUMO evaluations, not on-road trials.</div>
+</div></section>
+</div>
+<script type="module" src="/src/main.js"></script></body></html>

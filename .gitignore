@@ -1,0 +1,14 @@
+.env
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+backend/data/jobs/
+backend/data/uploads/
+backend/data/smoke/
+backend/data/*.webm
+backend/data/*.sqlite*
+backend/models/weights/
+*.log

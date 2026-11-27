@@ -1,0 +1,19 @@
+# Data and reconstruction provenance
+
+Research documents: user's `final report.pdf` (61 PDF pages), primary source; `SignalIQ_Paper_updated.pdf` (7 pages), secondary. Transcribed algorithms from Appendix 1 code screenshots. Original PDFs were read without modification.
+
+Original dashboard and published assets: <https://dreamy-trifle-0469f7.netlify.app/>. The new frontend retains its CSS, seven sections, videos, map, reported results and historical ambulance replay. Downloaded historical assets are local to this project. Published results are explicitly historical and are not substituted for new job output.
+
+Signal plans: Bengaluru Traffic Police via [OpenCity](https://data.opencity.in/dataset/bengaluru-city-traffic-signal-data). Demand shares and total volume are the source code's derived/calibrated values; turning counts are not field measurements. Vehicle mix from report ORR DPR TVC-01: bike .3988, car .4535, bus .0730, auto .0371, truck .0367. Code retains rounding of source proportions.
+
+Silk Board: original 8-edge generator, road widths/lengths, routes and phases transcribed from report. Service-road chain shapes and OSM way IDs 40696219, 160331539, 1090570628, 1384907601 transcribed from screenshots. Original and ramp network files are separate; baseline benchmarks use original network. The route split is illustrative, not measured.
+
+Marathahalli: original historical network unavailable. User explicitly approved reconstruction from public OSM. Snapshot fetched using bounding box 77.699,12.950,77.713,12.963. See `backend/networks/reconstruction.json` for checksum, import command, TLS ID, retained edges and two segment aliases. Current road/route topology retains the documented movement IDs. Imported geometry was cropped to the study paths and controlled connections; numerical identity with the missing historical network is not established. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Keep this attribution when distributing the derived network.
+
+Ambulance test: user approved reconstruction. 300m approach endpoints recovered from initial vehicles in the deployed replay; 2 lanes, left-hand traffic, vehicle parameters and flows from source. Baseline 30/3/30/3 seconds. Corrected controller completes three full yellow seconds, including before queue recovery and resuming normal control. Other-vehicle wait sums stopped time over the complete run instead of the default limited accumulated-wait memory. New output differs from historical figures and is labelled accordingly.
+
+Camera recording: [Trinity circle, Bangalore (2025)](https://commons.wikimedia.org/wiki/File:Trinity_circle,_Bangalore_(2025).webm), **Gpkp**, own work, **CC BY-SA 4.0**. Original downloaded video and complete provider metadata are in `backend/data/trinity_circle_2025.webm` and `footage_source.json`. New videos are modified by resizing and adding detector overlays; share those adaptations under CC BY-SA 4.0 and retain attribution. [Licence](https://creativecommons.org/licenses/by-sa/4.0/).
+
+YOLOv4-tiny model/config/classes: official [AlexeyAB Darknet repository](https://github.com/AlexeyAB/darknet) and its `yolov4` release. D-FINE: KerasHub `dfine_small_coco` pretrained preset, loaded by `DFineObjectDetector.from_preset`. No training or fine-tuning performed. Detector box counts and centroid crossings are not validated traffic counts or accuracy metrics. New sampled demand indices are computed from actual output; they are not replaced by the published .42/1.44 factors.
+
+Live speeds: [TomTom Traffic Flow Segment Data](https://docs.tomtom.com/traffic-api/documentation/tomtom-maps/v1/traffic-flow/flow-segment-data). Key stays server-side. Readings refer to nearest road segments; confidence is provider quality, not detector accuracy. Speeds are displayed independently and never fed to optimizers.

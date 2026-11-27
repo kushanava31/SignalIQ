@@ -1,0 +1,2426 @@
+{
+  "verified_at_utc": "2026-11-27T16:54:51.182075+00:00",
+  "health": {
+    "status": "ok",
+    "database": "sqlite persistent",
+    "schema_version": 1,
+    "versions": {
+      "eclipse-sumo": "1.27.0",
+      "traci": "1.27.0",
+      "libsumo": "1.27.0",
+      "opencv-python-headless": "4.14.0.94",
+      "tensorflow": "2.21.0",
+      "keras-hub": "0.33.0"
+    },
+    "networks": {
+      "silk_board": true,
+      "marathahalli": true
+    },
+    "reference_footage": true,
+    "yolo_weights": true,
+    "tomtom_configured": true
+  },
+  "unresolved_failed_jobs": [],
+  "jobs": [
+    {
+      "id": "247fd727d7234729b662049ee12d7fe4",
+      "kind": "simulation",
+      "status": "succeeded",
+      "request": {
+        "kind": "simulation",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "custom",
+        "greens": [
+          50,
+          35,
+          20
+        ],
+        "seed": 7,
+        "scale": 0.8,
+        "duration": 60,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:54:10.251375+00:00",
+      "updated_at": "2026-11-27T16:54:11.869215+00:00",
+      "error": null,
+      "summary": {
+        "avg_wait_s": 5.533333333333333,
+        "mean_queue_veh": 5.533333333333333,
+        "max_queue_veh": 14,
+        "throughput": 9,
+        "inserted": 60,
+        "network_status": "report source generator",
+        "network_sha256": "7680f6d56eb3b3bab0ee31d4c599db3977a5a607cfe42384ea783a75d74ab44d"
+      }
+    },
+    {
+      "id": "63fae10bd96c410c8d0e29d44e682d5e",
+      "kind": "benchmark",
+      "status": "succeeded",
+      "request": {
+        "kind": "benchmark",
+        "junction": "marathahalli",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:38:42.337359+00:00",
+      "updated_at": "2026-11-27T16:53:03.006372+00:00",
+      "error": null,
+      "summary": {
+        "junction": "marathahalli",
+        "plans": {
+          "BTP": [
+            107,
+            97
+          ],
+          "Webster": [
+            68,
+            41
+          ],
+          "Equal split": [
+            102,
+            102
+          ],
+          "GA": [
+            83,
+            64
+          ],
+          "QIEA": [
+            60,
+            45
+          ]
+        },
+        "training_seeds": [
+          1,
+          2,
+          3
+        ],
+        "held_out_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "duration": 1800,
+        "reused_training_jobs": {},
+        "network_status": "reconstructed current OSM"
+      },
+      "scenarios": [
+        {
+          "scale": 0.8,
+          "name": "BTP",
+          "greens": [
+            107,
+            97
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 33.526337794905395,
+              "std": 1.4084392147481952
+            },
+            "max_queue_veh": {
+              "mean": 57.875,
+              "std": 2.027159342528357
+            },
+            "throughput": {
+              "mean": 1129.625,
+              "std": 24.93961457200171
+            },
+            "inserted": {
+              "mean": 1190.5,
+              "std": 27.37699764400764
+            },
+            "mean_queue_veh": {
+              "mean": 22.185277777777777,
+              "std": 1.2693821100669511
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "Webster",
+          "greens": [
+            68,
+            41
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 19.682130061436094,
+              "std": 1.0548679675653698
+            },
+            "max_queue_veh": {
+              "mean": 33.875,
+              "std": 1.7633419974582356
+            },
+            "throughput": {
+              "mean": 1152.25,
+              "std": 28.630185119904482
+            },
+            "inserted": {
+              "mean": 1190.5,
+              "std": 27.37699764400764
+            },
+            "mean_queue_veh": {
+              "mean": 13.025347222222223,
+              "std": 0.8651294655085152
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "Equal split",
+          "greens": [
+            102,
+            102
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 34.65992989765541,
+              "std": 1.4013707850175232
+            },
+            "max_queue_veh": {
+              "mean": 59.875,
+              "std": 1.964529205687714
+            },
+            "throughput": {
+              "mean": 1126.875,
+              "std": 24.912032735206495
+            },
+            "inserted": {
+              "mean": 1190.5,
+              "std": 27.37699764400764
+            },
+            "mean_queue_veh": {
+              "mean": 22.933263888888888,
+              "std": 1.250921895768585
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "GA",
+          "greens": [
+            83,
+            64
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 24.578436994802708,
+              "std": 1.0888975307949724
+            },
+            "max_queue_veh": {
+              "mean": 43.5,
+              "std": 5.1478150704935
+            },
+            "throughput": {
+              "mean": 1147.625,
+              "std": 29.77808548244833
+            },
+            "inserted": {
+              "mean": 1190.5,
+              "std": 27.37699764400764
+            },
+            "mean_queue_veh": {
+              "mean": 16.25875,
+              "std": 0.8761580850332524
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "QIEA",
+          "greens": [
+            60,
+            45
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 19.396114317259766,
+              "std": 0.9251476386747722
+            },
+            "max_queue_veh": {
+              "mean": 36,
+              "std": 2.958039891549808
+            },
+            "throughput": {
+              "mean": 1151.75,
+              "std": 27.48067502809929
+            },
+            "inserted": {
+              "mean": 1190.5,
+              "std": 27.37699764400764
+            },
+            "mean_queue_veh": {
+              "mean": 12.829166666666666,
+              "std": 0.6940493876296815
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "BTP",
+          "greens": [
+            107,
+            97
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 36.61117492237531,
+              "std": 1.0185894803898803
+            },
+            "max_queue_veh": {
+              "mean": 72.125,
+              "std": 2.1469455046647083
+            },
+            "throughput": {
+              "mean": 1414.5,
+              "std": 24.031229681395832
+            },
+            "inserted": {
+              "mean": 1489.5,
+              "std": 25.46075411294803
+            },
+            "mean_queue_veh": {
+              "mean": 30.30173611111111,
+              "std": 1.154159862177428
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "Webster",
+          "greens": [
+            68,
+            41
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 32.173121507394484,
+              "std": 3.795368839689147
+            },
+            "max_queue_veh": {
+              "mean": 59.875,
+              "std": 10.16658128379447
+            },
+            "throughput": {
+              "mean": 1414,
+              "std": 29.38962401937119
+            },
+            "inserted": {
+              "mean": 1489.625,
+              "std": 27.33101489151107
+            },
+            "mean_queue_veh": {
+              "mean": 26.625555555555557,
+              "std": 3.184770678509107
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "Equal split",
+          "greens": [
+            102,
+            102
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 37.9968048597733,
+              "std": 1.2699276723085478
+            },
+            "max_queue_veh": {
+              "mean": 74.125,
+              "std": 2.9341736485763756
+            },
+            "throughput": {
+              "mean": 1409.875,
+              "std": 22.5079846943257
+            },
+            "inserted": {
+              "mean": 1488,
+              "std": 24.469368606484313
+            },
+            "mean_queue_veh": {
+              "mean": 31.41604166666667,
+              "std": 1.3028200786042974
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "GA",
+          "greens": [
+            83,
+            64
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 27.326219214005153,
+              "std": 1.0875828023851914
+            },
+            "max_queue_veh": {
+              "mean": 57.375,
+              "std": 5.31360282670807
+            },
+            "throughput": {
+              "mean": 1432.75,
+              "std": 26.75233634656981
+            },
+            "inserted": {
+              "mean": 1491,
+              "std": 26.879360111431225
+            },
+            "mean_queue_veh": {
+              "mean": 22.635208333333335,
+              "std": 0.9983529235657514
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "QIEA",
+          "greens": [
+            60,
+            45
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 23.0436688009455,
+              "std": 1.922399866653845
+            },
+            "max_queue_veh": {
+              "mean": 49.875,
+              "std": 4.88460592064498
+            },
+            "throughput": {
+              "mean": 1432.75,
+              "std": 26.74766344935572
+            },
+            "inserted": {
+              "mean": 1490.75,
+              "std": 26.630574533794796
+            },
+            "mean_queue_veh": {
+              "mean": 19.081666666666667,
+              "std": 1.5849575489894883
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "BTP",
+          "greens": [
+            107,
+            97
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 42.199230578716445,
+              "std": 1.7603047076264058
+            },
+            "max_queue_veh": {
+              "mean": 83.875,
+              "std": 4.013648589500581
+            },
+            "throughput": {
+              "mean": 1671,
+              "std": 25.352514668174436
+            },
+            "inserted": {
+              "mean": 1758.5,
+              "std": 26.110342778293816
+            },
+            "mean_queue_veh": {
+              "mean": 41.23888888888889,
+              "std": 2.1063887606781213
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "Webster",
+          "greens": [
+            68,
+            41
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 53.49182759365604,
+              "std": 3.388801783503219
+            },
+            "max_queue_veh": {
+              "mean": 91.125,
+              "std": 2.7128168017763383
+            },
+            "throughput": {
+              "mean": 1586.625,
+              "std": 30.240442705092793
+            },
+            "inserted": {
+              "mean": 1695.375,
+              "std": 35.042607993698184
+            },
+            "mean_queue_veh": {
+              "mean": 50.40923611111111,
+              "std": 3.7246304910098385
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "Equal split",
+          "greens": [
+            102,
+            102
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 44.20792759752123,
+              "std": 0.8661881851929654
+            },
+            "max_queue_veh": {
+              "mean": 84.25,
+              "std": 3.960744879438715
+            },
+            "throughput": {
+              "mean": 1652,
+              "std": 21.696773953747133
+            },
+            "inserted": {
+              "mean": 1740.5,
+              "std": 20.426698215815495
+            },
+            "mean_queue_veh": {
+              "mean": 42.75201388888889,
+              "std": 1.1928527488179985
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "GA",
+          "greens": [
+            83,
+            64
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 38.05417487892292,
+              "std": 3.3921017300491987
+            },
+            "max_queue_veh": {
+              "mean": 80.375,
+              "std": 3.998046397929869
+            },
+            "throughput": {
+              "mean": 1682.75,
+              "std": 33.943887520435844
+            },
+            "inserted": {
+              "mean": 1781,
+              "std": 38.29164399709158
+            },
+            "mean_queue_veh": {
+              "mean": 37.653958333333335,
+              "std": 3.5171438090986804
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "QIEA",
+          "greens": [
+            60,
+            45
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 46.25578411148364,
+              "std": 5.607815435943253
+            },
+            "max_queue_veh": {
+              "mean": 84,
+              "std": 6.324555320336759
+            },
+            "throughput": {
+              "mean": 1638.625,
+              "std": 26.066921087846183
+            },
+            "inserted": {
+              "mean": 1760.125,
+              "std": 27.3333015751848
+            },
+            "mean_queue_veh": {
+              "mean": 45.27020833333333,
+              "std": 5.886805271699232
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "46bc34de34ea48ed99f757cb2f92c287",
+      "kind": "camera",
+      "status": "succeeded",
+      "request": {
+        "kind": "camera",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "7cf8e2a7c55444ca9a17e3da48bb52c2",
+        "detector": "yolo",
+        "every": 1,
+        "max_seconds": 1,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:22:49.207145+00:00",
+      "updated_at": "2026-11-27T16:37:02.114212+00:00",
+      "error": null,
+      "summary": {
+        "detector": "yolo",
+        "frames_processed": 5,
+        "mean_visible": 6.0,
+        "peak_visible": 6,
+        "elapsed_s": 0.3596159999997326
+      }
+    },
+    {
+      "id": "842009e83fd5402b816961662da09889",
+      "kind": "camera",
+      "status": "succeeded",
+      "request": {
+        "kind": "camera",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "ensemble",
+        "every": 5,
+        "max_seconds": 2,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:20:50.148806+00:00",
+      "updated_at": "2026-11-27T16:37:00.470593+00:00",
+      "error": null,
+      "summary": {
+        "detector": "ensemble",
+        "frames_processed": 12,
+        "mean_visible": 18.916666666666668,
+        "peak_visible": 22,
+        "elapsed_s": 29.266514999999345
+      }
+    },
+    {
+      "id": "be6c71958e5e4861860481e3adc88d84",
+      "kind": "camera",
+      "status": "succeeded",
+      "request": {
+        "kind": "camera",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "dfine",
+        "every": 5,
+        "max_seconds": 2,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:20:50.133297+00:00",
+      "updated_at": "2026-11-27T16:36:20.551973+00:00",
+      "error": null,
+      "summary": {
+        "detector": "dfine",
+        "frames_processed": 12,
+        "mean_visible": 12.833333333333334,
+        "peak_visible": 16,
+        "elapsed_s": 21.003858500000206
+      }
+    },
+    {
+      "id": "507710bbab364006b8c0e856b993cb1a",
+      "kind": "retiming",
+      "status": "succeeded",
+      "request": {
+        "kind": "retiming",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": "fa4fdb99ef0b45879cbae0bc4d70bb84",
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:08:20.214715+00:00",
+      "updated_at": "2026-11-27T16:35:48.244883+00:00",
+      "error": null,
+      "summary": {
+        "measured_scale": 0.44534412955465585,
+        "level": "low",
+        "held_out_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "plans": [
+        {
+          "name": "BTP",
+          "greens": [
+            127,
+            67,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 47.115778770342935,
+              "std": 1.3473836906062098
+            },
+            "max_queue_veh": {
+              "mean": 49.25,
+              "std": 2.537222891273055
+            },
+            "throughput": {
+              "mean": 874,
+              "std": 19.248376554920156
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 24.023125,
+              "std": 0.6592085683116494
+            }
+          }
+        },
+        {
+          "name": "Webster retimed",
+          "greens": [
+            23,
+            13,
+            7
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 16.162102382390813,
+              "std": 0.7938793232359073
+            },
+            "max_queue_veh": {
+              "mean": 22.625,
+              "std": 1.996089927833914
+            },
+            "throughput": {
+              "mean": 881.625,
+              "std": 20.645444412751207
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 8.240555555555556,
+              "std": 0.3908156633453288
+            }
+          }
+        },
+        {
+          "name": "Reported GA design plan",
+          "greens": [
+            110,
+            62,
+            38
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 43.30925854718231,
+              "std": 0.8053426174573229
+            },
+            "max_queue_veh": {
+              "mean": 46.625,
+              "std": 3.5685256059050494
+            },
+            "throughput": {
+              "mean": 862,
+              "std": 17.832554500127006
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 22.084722222222222,
+              "std": 0.4906765768675125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff204e41c2944d8989e4ad6cf5f76e67",
+      "kind": "benchmark",
+      "status": "failed",
+      "request": {
+        "kind": "benchmark",
+        "junction": "marathahalli",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:07:35.504685+00:00",
+      "updated_at": "2026-11-27T16:35:31.428311+00:00",
+      "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+      "resolved_by_job_id": "63fae10bd96c410c8d0e29d44e682d5e"
+    },
+    {
+      "id": "91f6003d70b94cadbeb3ad46eba7d861",
+      "kind": "benchmark",
+      "status": "succeeded",
+      "request": {
+        "kind": "benchmark",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:07:35.491356+00:00",
+      "updated_at": "2026-11-27T16:30:10.945067+00:00",
+      "error": null,
+      "summary": {
+        "junction": "silk_board",
+        "plans": {
+          "BTP": [
+            127,
+            67,
+            37
+          ],
+          "Webster": [
+            76,
+            41,
+            16
+          ],
+          "Equal split": [
+            77,
+            77,
+            77
+          ],
+          "GA": [
+            107,
+            63,
+            42
+          ],
+          "QIEA": [
+            110,
+            58,
+            37
+          ]
+        },
+        "training_seeds": [
+          1,
+          2,
+          3
+        ],
+        "held_out_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "duration": 1800,
+        "reused_training_jobs": {
+          "qiea": "ef91f1bae6244383bcbf55b95bdf8566"
+        },
+        "network_status": "report generator"
+      },
+      "scenarios": [
+        {
+          "scale": 0.8,
+          "name": "BTP",
+          "greens": [
+            127,
+            67,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 55.17660396519117,
+              "std": 1.7495957739222139
+            },
+            "max_queue_veh": {
+              "mean": 90.875,
+              "std": 6.352902879786531
+            },
+            "throughput": {
+              "mean": 1552.75,
+              "std": 34.90612410451782
+            },
+            "inserted": {
+              "mean": 1662.25,
+              "std": 31.51091080879764
+            },
+            "mean_queue_veh": {
+              "mean": 50.95284722222222,
+              "std": 1.8532013599906776
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "Webster",
+          "greens": [
+            76,
+            41,
+            16
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 58.651504981585674,
+              "std": 3.5999795539110386
+            },
+            "max_queue_veh": {
+              "mean": 101.75,
+              "std": 8.166241485530538
+            },
+            "throughput": {
+              "mean": 1529.125,
+              "std": 32.70488304519678
+            },
+            "inserted": {
+              "mean": 1660.375,
+              "std": 32.10115846819239
+            },
+            "mean_queue_veh": {
+              "mean": 54.13013888888889,
+              "std": 3.9026669097538487
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "Equal split",
+          "greens": [
+            77,
+            77,
+            77
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 98.43949411840973,
+              "std": 4.463368178750076
+            },
+            "max_queue_veh": {
+              "mean": 161.5,
+              "std": 5.408326913195984
+            },
+            "throughput": {
+              "mean": 1425.25,
+              "std": 19.967160539245434
+            },
+            "inserted": {
+              "mean": 1581.625,
+              "std": 23.339545304054234
+            },
+            "mean_queue_veh": {
+              "mean": 86.47972222222222,
+              "std": 3.7434128256623427
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "GA",
+          "greens": [
+            107,
+            63,
+            42
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 50.942072314828664,
+              "std": 1.4082591882333044
+            },
+            "max_queue_veh": {
+              "mean": 84,
+              "std": 4.58257569495584
+            },
+            "throughput": {
+              "mean": 1563.5,
+              "std": 30.939457008809963
+            },
+            "inserted": {
+              "mean": 1662.25,
+              "std": 31.51091080879764
+            },
+            "mean_queue_veh": {
+              "mean": 47.063541666666666,
+              "std": 2.088383304239042
+            }
+          }
+        },
+        {
+          "scale": 0.8,
+          "name": "QIEA",
+          "greens": [
+            110,
+            58,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 49.571282867587165,
+              "std": 1.6468512098810126
+            },
+            "max_queue_veh": {
+              "mean": 83.625,
+              "std": 4.270172713134681
+            },
+            "throughput": {
+              "mean": 1565,
+              "std": 30.540956108150905
+            },
+            "inserted": {
+              "mean": 1662.25,
+              "std": 31.51091080879764
+            },
+            "mean_queue_veh": {
+              "mean": 45.77902777777778,
+              "std": 1.7612435051444706
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "BTP",
+          "greens": [
+            127,
+            67,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 77.81980960498908,
+              "std": 2.15613909663737
+            },
+            "max_queue_veh": {
+              "mean": 152.125,
+              "std": 12.504374234642851
+            },
+            "throughput": {
+              "mean": 1896.625,
+              "std": 30.748729648556214
+            },
+            "inserted": {
+              "mean": 2087,
+              "std": 28.513154858766505
+            },
+            "mean_queue_veh": {
+              "mean": 90.22215277777778,
+              "std": 2.5993922668990344
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "Webster",
+          "greens": [
+            76,
+            41,
+            16
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 87.39875568176919,
+              "std": 5.125236152927603
+            },
+            "max_queue_veh": {
+              "mean": 184,
+              "std": 14.941552797483935
+            },
+            "throughput": {
+              "mean": 1828.125,
+              "std": 36.050095353549345
+            },
+            "inserted": {
+              "mean": 2053.75,
+              "std": 34.310166131920724
+            },
+            "mean_queue_veh": {
+              "mean": 99.69902777777777,
+              "std": 5.699329143094576
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "Equal split",
+          "greens": [
+            77,
+            77,
+            77
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 110.26592205681833,
+              "std": 2.0881866802180227
+            },
+            "max_queue_veh": {
+              "mean": 181,
+              "std": 6.0
+            },
+            "throughput": {
+              "mean": 1641.25,
+              "std": 15.417117110536587
+            },
+            "inserted": {
+              "mean": 1812.25,
+              "std": 17.09349291397168
+            },
+            "mean_queue_veh": {
+              "mean": 111.00395833333333,
+              "std": 1.6563299465331205
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "GA",
+          "greens": [
+            107,
+            63,
+            42
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 66.22744939153283,
+              "std": 2.4618204155086727
+            },
+            "max_queue_veh": {
+              "mean": 135.125,
+              "std": 10.540843182592178
+            },
+            "throughput": {
+              "mean": 1928.625,
+              "std": 28.87445886938836
+            },
+            "inserted": {
+              "mean": 2088,
+              "std": 30.59411708155671
+            },
+            "mean_queue_veh": {
+              "mean": 76.84305555555555,
+              "std": 3.5253291370723616
+            }
+          }
+        },
+        {
+          "scale": 1.0,
+          "name": "QIEA",
+          "greens": [
+            110,
+            58,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 67.36081515028751,
+              "std": 2.294842932589677
+            },
+            "max_queue_veh": {
+              "mean": 129.5,
+              "std": 7.92148975887743
+            },
+            "throughput": {
+              "mean": 1929.125,
+              "std": 29.662423619792097
+            },
+            "inserted": {
+              "mean": 2087.75,
+              "std": 30.69914493923243
+            },
+            "mean_queue_veh": {
+              "mean": 78.13020833333333,
+              "std": 2.9281013280200496
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "BTP",
+          "greens": [
+            127,
+            67,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 122.73379463775797,
+              "std": 6.64377048401207
+            },
+            "max_queue_veh": {
+              "mean": 283.25,
+              "std": 13.836094102021711
+            },
+            "throughput": {
+              "mean": 2047.625,
+              "std": 36.622866832076376
+            },
+            "inserted": {
+              "mean": 2390.25,
+              "std": 38.05505879643336
+            },
+            "mean_queue_veh": {
+              "mean": 162.92708333333331,
+              "std": 8.23054191860535
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "Webster",
+          "greens": [
+            76,
+            41,
+            16
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 135.12906456233043,
+              "std": 6.931488991361204
+            },
+            "max_queue_veh": {
+              "mean": 283.5,
+              "std": 7.826237921249264
+            },
+            "throughput": {
+              "mean": 1958.75,
+              "std": 23.62599204266352
+            },
+            "inserted": {
+              "mean": 2338.375,
+              "std": 27.43600508455996
+            },
+            "mean_queue_veh": {
+              "mean": 175.51534722222223,
+              "std": 8.601412723729918
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "Equal split",
+          "greens": [
+            77,
+            77,
+            77
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 116.15165328168912,
+              "std": 4.157583689883939
+            },
+            "max_queue_veh": {
+              "mean": 203.875,
+              "std": 10.78700027811254
+            },
+            "throughput": {
+              "mean": 1830,
+              "std": 24.0
+            },
+            "inserted": {
+              "mean": 2032.625,
+              "std": 19.729023670724306
+            },
+            "mean_queue_veh": {
+              "mean": 131.1715972222222,
+              "std": 5.123907926686927
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "GA",
+          "greens": [
+            107,
+            63,
+            42
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 111.3027280084626,
+              "std": 5.935096191658051
+            },
+            "max_queue_veh": {
+              "mean": 248.25,
+              "std": 15.943258763502524
+            },
+            "throughput": {
+              "mean": 2064.125,
+              "std": 23.427747971155913
+            },
+            "inserted": {
+              "mean": 2392.25,
+              "std": 36.80947568222074
+            },
+            "mean_queue_veh": {
+              "mean": 148.00027777777777,
+              "std": 9.481245063151302
+            }
+          }
+        },
+        {
+          "scale": 1.2,
+          "name": "QIEA",
+          "greens": [
+            110,
+            58,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 124.49439111486318,
+              "std": 5.792661541791734
+            },
+            "max_queue_veh": {
+              "mean": 270.625,
+              "std": 12.144314513384442
+            },
+            "throughput": {
+              "mean": 2054.75,
+              "std": 26.066021944286014
+            },
+            "inserted": {
+              "mean": 2398.125,
+              "std": 32.07583786902534
+            },
+            "mean_queue_veh": {
+              "mean": 165.86868055555556,
+              "std": 8.22210541366681
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d55ef0b3ec9422cb312b7f2df2c62cc",
+      "kind": "retiming",
+      "status": "succeeded",
+      "request": {
+        "kind": "retiming",
+        "junction": "marathahalli",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": "fa4fdb99ef0b45879cbae0bc4d70bb84",
+        "level": "surge",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:07:35.479283+00:00",
+      "updated_at": "2026-11-27T16:25:45.467992+00:00",
+      "error": null,
+      "summary": {
+        "measured_scale": 1.348987854251012,
+        "level": "surge",
+        "held_out_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "plans": [
+        {
+          "name": "BTP",
+          "greens": [
+            107,
+            97
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 49.75318363110934,
+              "std": 4.309667806158398
+            },
+            "max_queue_veh": {
+              "mean": 92.5,
+              "std": 3.427827300200522
+            },
+            "throughput": {
+              "mean": 1808.125,
+              "std": 25.418681614119958
+            },
+            "inserted": {
+              "mean": 1915.75,
+              "std": 25.998798049140657
+            },
+            "mean_queue_veh": {
+              "mean": 52.96993055555556,
+              "std": 4.876892948706219
+            }
+          }
+        },
+        {
+          "name": "Webster retimed",
+          "greens": [
+            140,
+            86
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 57.992965207153745,
+              "std": 2.1589196299464666
+            },
+            "max_queue_veh": {
+              "mean": 92.125,
+              "std": 3.370367190678191
+            },
+            "throughput": {
+              "mean": 1770.625,
+              "std": 34.7560696138099
+            },
+            "inserted": {
+              "mean": 1904.75,
+              "std": 34.248175133866624
+            },
+            "mean_queue_veh": {
+              "mean": 61.39458333333333,
+              "std": 3.121537090580596
+            }
+          }
+        },
+        {
+          "name": "Reported GA design plan",
+          "greens": [
+            65,
+            46
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 58.11802004089029,
+              "std": 2.483977991368706
+            },
+            "max_queue_veh": {
+              "mean": 93.75,
+              "std": 2.384848003542364
+            },
+            "throughput": {
+              "mean": 1727.875,
+              "std": 22.77299661880272
+            },
+            "inserted": {
+              "mean": 1861,
+              "std": 22.7705950734714
+            },
+            "mean_queue_veh": {
+              "mean": 60.10722222222222,
+              "std": 3.080224170634017
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e13d689977aa4fa28b0da82d2437e1ca",
+      "kind": "retiming",
+      "status": "succeeded",
+      "request": {
+        "kind": "retiming",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": "fa4fdb99ef0b45879cbae0bc4d70bb84",
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:07:35.463663+00:00",
+      "updated_at": "2026-11-27T16:25:05.994845+00:00",
+      "error": null,
+      "summary": {
+        "measured_scale": 0.44534412955465585,
+        "level": "low",
+        "held_out_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "plans": [
+        {
+          "name": "BTP",
+          "greens": [
+            127,
+            67,
+            37
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 47.115778770342935,
+              "std": 1.3473836906062098
+            },
+            "max_queue_veh": {
+              "mean": 49.25,
+              "std": 2.537222891273055
+            },
+            "throughput": {
+              "mean": 874,
+              "std": 19.248376554920156
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 24.023125,
+              "std": 0.6592085683116494
+            }
+          }
+        },
+        {
+          "name": "Webster retimed",
+          "greens": [
+            23,
+            13,
+            7
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 16.162102382390813,
+              "std": 0.7938793232359073
+            },
+            "max_queue_veh": {
+              "mean": 22.625,
+              "std": 1.996089927833914
+            },
+            "throughput": {
+              "mean": 881.625,
+              "std": 20.645444412751207
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 8.240555555555556,
+              "std": 0.3908156633453288
+            }
+          }
+        },
+        {
+          "name": "Reported GA design plan",
+          "greens": [
+            110,
+            62,
+            38
+          ],
+          "metrics": {
+            "avg_wait_s": {
+              "mean": 43.30925854718231,
+              "std": 0.8053426174573229
+            },
+            "max_queue_veh": {
+              "mean": 46.625,
+              "std": 3.5685256059050494
+            },
+            "throughput": {
+              "mean": 862,
+              "std": 17.832554500127006
+            },
+            "inserted": {
+              "mean": 918,
+              "std": 18.907670401189037
+            },
+            "mean_queue_veh": {
+              "mean": 22.084722222222222,
+              "std": 0.4906765768675125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e49821b1faca4dc68a87ce74ddaa8c44",
+      "kind": "simulation",
+      "status": "succeeded",
+      "request": {
+        "kind": "simulation",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:05:14.176809+00:00",
+      "updated_at": "2026-11-27T16:24:47.329390+00:00",
+      "error": null,
+      "summary": {
+        "avg_wait_s": 75.85327635327636,
+        "mean_queue_veh": 88.74833333333333,
+        "max_queue_veh": 140,
+        "throughput": 1919,
+        "inserted": 2106,
+        "network_status": "report source generator",
+        "network_sha256": "7680f6d56eb3b3bab0ee31d4c599db3977a5a607cfe42384ea783a75d74ab44d"
+      }
+    },
+    {
+      "id": "abe40b18f84a4c63be02b171ca8c7db7",
+      "kind": "emergency_validation",
+      "status": "succeeded",
+      "request": {
+        "kind": "emergency_validation",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.519449+00:00",
+      "updated_at": "2026-11-27T16:24:21.179322+00:00",
+      "error": null,
+      "summary": [
+        {
+          "scenario": "balanced",
+          "controller": "baseline",
+          "metrics": {
+            "amb_travel": {
+              "mean": 61.4,
+              "std": 3.903844259188627
+            },
+            "amb_wait_at_signal": {
+              "mean": 22.3,
+              "std": 0.9
+            },
+            "avg_wait_regular": {
+              "mean": 7.665425531914893,
+              "std": 0.16256854249671596
+            },
+            "max_queue": {
+              "mean": 9,
+              "std": 0.0
+            }
+          }
+        },
+        {
+          "scenario": "balanced",
+          "controller": "priority_norec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 32.5,
+              "std": 3.293933818400121
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 7.39468085106383,
+              "std": 0.30080998244900176
+            },
+            "max_queue": {
+              "mean": 8,
+              "std": 0.0
+            }
+          }
+        },
+        {
+          "scenario": "balanced",
+          "controller": "priority_rec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 32.5,
+              "std": 3.293933818400121
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 7.0638297872340425,
+              "std": 0.21145875029971203
+            },
+            "max_queue": {
+              "mean": 8.1,
+              "std": 0.3
+            }
+          }
+        },
+        {
+          "scenario": "heavy",
+          "controller": "baseline",
+          "metrics": {
+            "amb_travel": {
+              "mean": 63.6,
+              "std": 1.4966629547095767
+            },
+            "amb_wait_at_signal": {
+              "mean": 23,
+              "std": 1.0
+            },
+            "avg_wait_regular": {
+              "mean": 7.914634146341464,
+              "std": 0.11212716658869953
+            },
+            "max_queue": {
+              "mean": 14.3,
+              "std": 0.458257569495584
+            }
+          }
+        },
+        {
+          "scenario": "heavy",
+          "controller": "priority_norec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 34.8,
+              "std": 2.749545416973504
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 8.092378048780487,
+              "std": 0.14855446896627283
+            },
+            "max_queue": {
+              "mean": 14.6,
+              "std": 0.6633249580710799
+            }
+          }
+        },
+        {
+          "scenario": "heavy",
+          "controller": "priority_rec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 34.8,
+              "std": 2.749545416973504
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 8.209146341463414,
+              "std": 0.23628422499011428
+            },
+            "max_queue": {
+              "mean": 15.7,
+              "std": 1.1874342087037917
+            }
+          }
+        },
+        {
+          "scenario": "asymmetric",
+          "controller": "baseline",
+          "metrics": {
+            "amb_travel": {
+              "mean": 58.3,
+              "std": 0.9
+            },
+            "amb_wait_at_signal": {
+              "mean": 21.5,
+              "std": 0.9219544457292888
+            },
+            "avg_wait_regular": {
+              "mean": 7.939147286821705,
+              "std": 0.199776405871685
+            },
+            "max_queue": {
+              "mean": 15.5,
+              "std": 0.6708203932499369
+            }
+          }
+        },
+        {
+          "scenario": "asymmetric",
+          "controller": "priority_norec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 30.9,
+              "std": 2.3430749027719964
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 8.56860465116279,
+              "std": 0.32712833864236224
+            },
+            "max_queue": {
+              "mean": 16.7,
+              "std": 0.7810249675906654
+            }
+          }
+        },
+        {
+          "scenario": "asymmetric",
+          "controller": "priority_rec",
+          "metrics": {
+            "amb_travel": {
+              "mean": 30.9,
+              "std": 2.3430749027719964
+            },
+            "amb_wait_at_signal": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "avg_wait_regular": {
+              "mean": 7.788759689922481,
+              "std": 0.21910198252244942
+            },
+            "max_queue": {
+              "mean": 16.7,
+              "std": 0.7810249675906654
+            }
+          }
+        }
+      ],
+      "paired": [
+        {
+          "scenario": "balanced",
+          "n": 10,
+          "mean_recovery_minus_priority": -0.33085106382978724,
+          "paired_t": -3.2616795490423907
+        },
+        {
+          "scenario": "heavy",
+          "n": 10,
+          "mean_recovery_minus_priority": 0.1167682926829264,
+          "paired_t": 1.9448307230878639
+        },
+        {
+          "scenario": "asymmetric",
+          "n": 10,
+          "mean_recovery_minus_priority": -0.7798449612403101,
+          "paired_t": -7.7292184277881635
+        }
+      ],
+      "runs": 90
+    },
+    {
+      "id": "2f39cecb0cfc4b5a9d5aa6b344e0860e",
+      "kind": "emergency",
+      "status": "succeeded",
+      "request": {
+        "kind": "emergency",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.507288+00:00",
+      "updated_at": "2026-11-27T16:21:35.236200+00:00",
+      "error": null,
+      "summary": {
+        "ctrl": "priority_rec",
+        "scenario": "balanced",
+        "amb_travel": 33,
+        "amb_wait_at_signal": 0,
+        "avg_wait_regular": 6.792553191489362,
+        "max_queue": 9,
+        "transitions": [
+          {
+            "t": 68,
+            "from": "NORMAL",
+            "to": "CLEARANCE"
+          },
+          {
+            "t": 71,
+            "from": "CLEARANCE",
+            "to": "EMERGENCY"
+          },
+          {
+            "t": 78,
+            "from": "EMERGENCY",
+            "to": "RECOVERY_CLEARANCE"
+          },
+          {
+            "t": 81,
+            "from": "RECOVERY_CLEARANCE",
+            "to": "RECOVERY"
+          },
+          {
+            "t": 93,
+            "from": "RECOVERY",
+            "to": "RECOVERY_CLEARANCE"
+          },
+          {
+            "t": 96,
+            "from": "RECOVERY_CLEARANCE",
+            "to": "RECOVERY"
+          },
+          {
+            "t": 104,
+            "from": "RECOVERY",
+            "to": "RECOVERY_CLEARANCE"
+          },
+          {
+            "t": 107,
+            "from": "RECOVERY_CLEARANCE",
+            "to": "NORMAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "43ec15ea6d174d7393b9afecec55bfa2",
+      "kind": "service_road",
+      "status": "succeeded",
+      "request": {
+        "kind": "service_road",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.496062+00:00",
+      "updated_at": "2026-11-27T16:21:32.163061+00:00",
+      "error": null,
+      "summary": [
+        {
+          "name": "Original 8-edge",
+          "avg_wait_s": 75.85327635327636,
+          "max_queue_veh": 140,
+          "throughput": 1919
+        },
+        {
+          "name": "Ramp, no service flow",
+          "avg_wait_s": 75.36894586894587,
+          "max_queue_veh": 132,
+          "throughput": 1927,
+          "svc_E_vehicles": 0
+        },
+        {
+          "name": "Ramp, illustrative split",
+          "avg_wait_s": 76.5317191283293,
+          "max_queue_veh": 143,
+          "throughput": 1886,
+          "svc_E_vehicles": 18
+        }
+      ]
+    },
+    {
+      "id": "ef91f1bae6244383bcbf55b95bdf8566",
+      "kind": "optimization",
+      "status": "succeeded",
+      "request": {
+        "kind": "optimization",
+        "junction": "silk_board",
+        "algorithm": "qiea",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.484492+00:00",
+      "updated_at": "2026-11-27T16:20:38.679940+00:00",
+      "error": null,
+      "summary": {
+        "algorithm": "qiea",
+        "plan": [
+          110,
+          58,
+          37
+        ],
+        "train_fitness": 69.15584418188553,
+        "evaluated_plans": 80,
+        "history": [
+          {
+            "gen": 0,
+            "best_wait": 79.41254963450307,
+            "plan": [
+              127,
+              67,
+              37
+            ]
+          },
+          {
+            "gen": 1,
+            "best_wait": 74.72090492013167,
+            "plan": [
+              110,
+              53,
+              49
+            ]
+          },
+          {
+            "gen": 2,
+            "best_wait": 74.72090492013167,
+            "plan": [
+              110,
+              53,
+              49
+            ]
+          },
+          {
+            "gen": 3,
+            "best_wait": 74.72090492013167,
+            "plan": [
+              110,
+              53,
+              49
+            ]
+          },
+          {
+            "gen": 4,
+            "best_wait": 71.50264842296403,
+            "plan": [
+              110,
+              56,
+              49
+            ]
+          },
+          {
+            "gen": 5,
+            "best_wait": 71.50264842296403,
+            "plan": [
+              110,
+              56,
+              49
+            ]
+          },
+          {
+            "gen": 6,
+            "best_wait": 69.15584418188553,
+            "plan": [
+              110,
+              58,
+              37
+            ]
+          },
+          {
+            "gen": 7,
+            "best_wait": 69.15584418188553,
+            "plan": [
+              110,
+              58,
+              37
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2af59e63279b48a4aac9e0deeb54ba2b",
+      "kind": "optimization",
+      "status": "cancelled",
+      "request": {
+        "kind": "optimization",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.471220+00:00",
+      "updated_at": "2026-11-27T16:11:58.890485+00:00",
+      "error": null
+    },
+    {
+      "id": "f40637852de744d1b5483b001fe50539",
+      "kind": "simulation",
+      "status": "succeeded",
+      "request": {
+        "kind": "simulation",
+        "junction": "marathahalli",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.457689+00:00",
+      "updated_at": "2026-11-27T16:08:11.037111+00:00",
+      "error": null,
+      "summary": {
+        "avg_wait_s": 35.22651565622918,
+        "mean_queue_veh": 29.375,
+        "max_queue_veh": 71,
+        "throughput": 1424,
+        "inserted": 1501,
+        "network_status": "reconstructed from current OSM",
+        "network_sha256": "3288867d7e91a4287cda9f52b3fe33d10aa2bab667acdb5785609f6ef5167aa4"
+      }
+    },
+    {
+      "id": "36131dad98ee4b7793552c703fcb3b56",
+      "kind": "simulation",
+      "status": "succeeded",
+      "request": {
+        "kind": "simulation",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.443891+00:00",
+      "updated_at": "2026-11-27T16:07:55.529685+00:00",
+      "error": null,
+      "summary": {
+        "avg_wait_s": 75.85327635327636,
+        "mean_queue_veh": 88.74833333333333,
+        "max_queue_veh": 140,
+        "throughput": 1919,
+        "inserted": 2106,
+        "network_status": "report source generator",
+        "network_sha256": "7680f6d56eb3b3bab0ee31d4c599db3977a5a607cfe42384ea783a75d74ab44d"
+      }
+    },
+    {
+      "id": "fd926ec7817342b5964134af9bf96f9d",
+      "kind": "camera",
+      "status": "succeeded",
+      "request": {
+        "kind": "camera",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "ensemble",
+        "every": 5,
+        "max_seconds": 2,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.431254+00:00",
+      "updated_at": "2026-11-27T16:07:18.718762+00:00",
+      "error": null,
+      "summary": {
+        "detector": "ensemble",
+        "frames_processed": 12,
+        "mean_visible": 18.916666666666668,
+        "peak_visible": 22,
+        "elapsed_s": 20.76920009999958
+      }
+    },
+    {
+      "id": "fa4fdb99ef0b45879cbae0bc4d70bb84",
+      "kind": "camera",
+      "status": "succeeded",
+      "request": {
+        "kind": "camera",
+        "junction": "silk_board",
+        "algorithm": "ga",
+        "plan": "btp",
+        "greens": null,
+        "seed": 101,
+        "scale": 1.0,
+        "duration": 1800,
+        "population": 10,
+        "generations": 8,
+        "source_id": "reference",
+        "detector": "yolo",
+        "every": 5,
+        "max_seconds": 120,
+        "confidence": 0.3,
+        "line_y": 0.88,
+        "camera_job_id": null,
+        "level": "low",
+        "svc_split": 0.15,
+        "controller": "priority_rec",
+        "scenario": "balanced"
+      },
+      "created_at": "2026-11-27T16:04:20.418903+00:00",
+      "updated_at": "2026-11-27T16:06:43.010861+00:00",
+      "error": null,
+      "summary": {
+        "detector": "yolo",
+        "frames_processed": 720,
+        "mean_visible": 10.291666666666666,
+        "peak_visible": 19,
+        "elapsed_s": 141.37434740000026
+      }
+    }
+  ]
+}

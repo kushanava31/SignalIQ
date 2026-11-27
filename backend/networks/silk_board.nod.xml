@@ -1,0 +1,1 @@
+<nodes><node id="C" x="0" y="0" type="traffic_light" /><node id="Wn" x="-250" y="0" type="priority" /><node id="En" x="250" y="0" type="priority" /><node id="Sn" x="0" y="-250" type="priority" /><node id="Nn" x="0" y="250" type="priority" /></nodes>

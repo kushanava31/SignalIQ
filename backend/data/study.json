@@ -1,0 +1,200 @@
+{
+  "source": "Published report and previous deployed SignalIQ dashboard; historical evidence, not a new execution",
+  "profile": [
+    [
+      0,
+      4.8
+    ],
+    [
+      10,
+      3.9
+    ],
+    [
+      20,
+      5.4
+    ],
+    [
+      30,
+      5.8
+    ],
+    [
+      40,
+      10.5
+    ],
+    [
+      50,
+      11.9
+    ],
+    [
+      60,
+      12.1
+    ],
+    [
+      70,
+      12.7
+    ],
+    [
+      80,
+      12.4
+    ],
+    [
+      90,
+      12.5
+    ],
+    [
+      100,
+      13.6
+    ],
+    [
+      110,
+      10.4
+    ],
+    [
+      120,
+      7.0
+    ]
+  ],
+  "adaptive": {
+    "silk_board": {
+      "low": {
+        "junction": "silk_board",
+        "level": "low",
+        "scale": 0.42,
+        "webster_greens": [
+          23,
+          13,
+          7
+        ],
+        "plans": {
+          "BTP fixed-time": {
+            "avg_wait_s": 46.67994866601667,
+            "max_queue_veh": 47.5,
+            "throughput": 825.25,
+            "inserted": 866.375,
+            "mean_queue_veh": 22.468263888888888
+          },
+          "Webster retimed @camera level": {
+            "avg_wait_s": 15.745458978633094,
+            "max_queue_veh": 21.0,
+            "throughput": 832.0,
+            "inserted": 866.375,
+            "mean_queue_veh": 7.571944444444444
+          },
+          "GA offline plan": {
+            "avg_wait_s": 43.04321846633663,
+            "max_queue_veh": 42.5,
+            "throughput": 812.25,
+            "inserted": 866.375,
+            "mean_queue_veh": 20.709097222222223
+          }
+        }
+      },
+      "surge": {
+        "junction": "silk_board",
+        "level": "surge",
+        "scale": 1.44,
+        "webster_greens": [
+          132,
+          71,
+          27
+        ],
+        "plans": {
+          "BTP fixed-time": {
+            "avg_wait_s": 162.04578517135423,
+            "max_queue_veh": 332.875,
+            "throughput": 2082.25,
+            "inserted": 2483.125,
+            "mean_queue_veh": 223.52229166666666
+          },
+          "Webster retimed @camera level": {
+            "avg_wait_s": 168.62206846857612,
+            "max_queue_veh": 330.0,
+            "throughput": 2041.375,
+            "inserted": 2438.75,
+            "mean_queue_veh": 228.41340277777778
+          },
+          "GA offline plan": {
+            "avg_wait_s": 155.74992917220632,
+            "max_queue_veh": 322.875,
+            "throughput": 2083.625,
+            "inserted": 2481.125,
+            "mean_queue_veh": 214.68930555555556
+          }
+        }
+      }
+    },
+    "marathahalli": {
+      "low": {
+        "junction": "marathahalli",
+        "level": "low",
+        "scale": 0.42,
+        "webster_greens": [
+          24,
+          15
+        ],
+        "plans": {
+          "BTP fixed-time": {
+            "avg_wait_s": 28.48043760423309,
+            "max_queue_veh": 31.125,
+            "throughput": 588.875,
+            "inserted": 624.875,
+            "mean_queue_veh": 9.887500000000001
+          },
+          "Webster retimed @camera level": {
+            "avg_wait_s": 8.003692022792626,
+            "max_queue_veh": 13.625,
+            "throughput": 605.875,
+            "inserted": 624.875,
+            "mean_queue_veh": 2.779861111111111
+          },
+          "GA offline plan": {
+            "avg_wait_s": 16.286227863324296,
+            "max_queue_veh": 20.125,
+            "throughput": 599.5,
+            "inserted": 624.875,
+            "mean_queue_veh": 5.657361111111111
+          }
+        }
+      },
+      "surge": {
+        "junction": "marathahalli",
+        "level": "surge",
+        "scale": 1.44,
+        "webster_greens": [
+          143,
+          86
+        ],
+        "plans": {
+          "BTP fixed-time": {
+            "avg_wait_s": 66.20557868639628,
+            "max_queue_veh": 127.5,
+            "throughput": 1575.625,
+            "inserted": 1717.25,
+            "mean_queue_veh": 63.16729166666667
+          },
+          "Webster retimed @camera level": {
+            "avg_wait_s": 51.46423477967735,
+            "max_queue_veh": 108.125,
+            "throughput": 1597.125,
+            "inserted": 1712.875,
+            "mean_queue_veh": 48.998125
+          }
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "marathahalli": [
+      45.1,
+      34.4,
+      33.9,
+      32.8
+    ],
+    "silk_board": [
+      77.8,
+      87.5,
+      69.0,
+      68.4
+    ]
+  }
+}

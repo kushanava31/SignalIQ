@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>SignalIQ - Ambulance Priority + Queue Recovery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1220;color:#e2e8f0;font-family:system-ui,Segoe UI,Roboto,sans-serif;padding:14px 18px}
+h1{font-size:19px;color:#22d3ee} .sub{font-size:12px;color:#94a3b8;margin:3px 0 10px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+canvas{background:#0f172a;border:1px solid #1e293b;border-radius:10px}
+.panel{width:308px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px 12px}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.5px}
+.b-NORMAL{background:#164e63;color:#67e8f9}.b-EMERGENCY{background:#7f1d1d;color:#fca5a5;animation:bl 0.7s infinite alternate}.b-RECOVERY{background:#713f12;color:#fcd34d}
+@keyframes bl{from{box-shadow:0 0 2px #ef4444}to{box-shadow:0 0 14px #ef4444}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:4px 6px;text-align:left;border-bottom:1px solid #1e293b} th{color:#94a3b8;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.good{color:#4ade80}.qb{display:flex;align-items:center;gap:6px;font-size:11px;margin:3px 0}
+.qbar{height:8px;background:#334155;border-radius:4px;overflow:hidden;flex:1}.qfill{height:100%;background:#f59e0b}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:8px}
+button{background:#164e63;color:#a5f3fc;border:0;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer}
+input[type=range]{flex:1}.leg{font-size:11px;color:#94a3b8;line-height:1.7}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.foot{font-size:10.5px;color:#64748b;margin-top:2px;line-height:1.5}
+.clk{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.b-CLEARANCE,.b-RECOVERY_CLEARANCE,.b-RESUME_CLEARANCE{background:#713f12;color:#fcd34d}</style><meta name="viewport" content="width=device-width,initial-scale=1"><style>@media(max-width:1000px){.wrap{flex-direction:column}.panel{width:100%}canvas{width:100%;height:auto}.wrap>div{width:100%}.ctrl{max-width:100%}}body{overflow-x:hidden}</style></head><body>
+<h1>SignalIQ &mdash; Ambulance Priority + Queue Recovery</h1>
+<div class="sub">SUMO simulation prototype &middot; test intersection &middot; offline demo (not connected to the live site or real signals)</div>
+<div class="wrap">
+<div>
+<canvas id="cv" width="640" height="640"></canvas>
+<div class="ctrl" style="width:640px">
+<button id="pp">Pause</button><input type="range" id="seek" min="1" max="419" value="1"><span id="spd" style="font-size:12px;color:#94a3b8">10x</span>
+</div></div>
+<div class="panel">
+<div class="card"><span class="badge b-NORMAL" id="mode">NORMAL</span><div class="clk" id="clk">t = 1s</div>
+<div style="font-size:11px;color:#94a3b8" id="phase">&nbsp;</div></div>
+<div class="card"><div style="font-size:12px;font-weight:600;margin-bottom:5px;color:#94a3b8">Queues (vehicles)</div>
+<div class="qb"><span style="width:14px">N</span><div class="qbar"><div class="qfill" id="qN"></div></div><span id="qNv">0</span></div>
+<div class="qb"><span style="width:14px">S</span><div class="qbar"><div class="qfill" id="qS"></div></div><span id="qSv">0</span></div>
+<div class="qb"><span style="width:14px">E</span><div class="qbar"><div class="qfill" id="qE"></div></div><span id="qEv">0</span></div>
+<div class="qb"><span style="width:14px">W</span><div class="qbar"><div class="qfill" id="qW"></div></div><span id="qWv">0</span></div></div>
+<div class="card"><div style="font-size:12px;font-weight:600;margin-bottom:5px;color:#94a3b8">Results (identical traffic, seed 42)</div>
+<table>
+<tr><th>Metric</th><th style="text-align:right">Normal</th><th style="text-align:right">Priority+Recovery</th></tr>
+<tr><td>Ambulance travel time</td><td class="n">70s</td><td class="n good">37s</td></tr>
+<tr><td>Ambulance wait at red</td><td class="n">22s</td><td class="n good">0s</td></tr>
+<tr><td>Avg wait, other vehicles</td><td class="n">7.38s</td><td class="n good">6.49s</td></tr>
+<tr><td>Max queue (all approaches)</td><td class="n">9</td><td class="n">9</td></tr>
+</table></div>
+<div class="card leg">
+<div><span class="dot" style="background:#22d3ee"></span>regular traffic</div>
+<div><span class="dot" style="background:#ef4444"></span>ambulance (W &rarr; E)</div>
+<div style="margin-top:4px">EMERGENCY: signal switches safely to green for the ambulance approach. RECOVERY: approaches that waited get green time based on their queue, then normal timing resumes.</div>
+</div>
+<div class="foot">Prototype result from a synthetic test junction in SUMO. Not measured on real roads; real deployment would need authorized detection and signal-controller integration.</div>
+</div></div>
+<script type="module" src="/src/replay.js"></script></body></html>

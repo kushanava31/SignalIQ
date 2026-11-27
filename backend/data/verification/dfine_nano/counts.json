@@ -1,0 +1,188 @@
+{
+  "detector": "dfine_nano",
+  "frames_processed": 12,
+  "mean_visible": 10.416666666666666,
+  "peak_visible": 13,
+  "fps": 30.0,
+  "sampled_every": 5,
+  "resolution": [
+    854,
+    480
+  ],
+  "elapsed_s": 12.076710000001185,
+  "unique_tracks": 19,
+  "line_crossings": 2,
+  "timeline": [
+    {
+      "t": 0.0,
+      "visible": {
+        "bus": 5,
+        "truck": 3,
+        "car": 4
+      },
+      "count": 12,
+      "active": 12,
+      "crossings": 0
+    },
+    {
+      "t": 0.17,
+      "visible": {
+        "bus": 4,
+        "motorcycle": 1,
+        "car": 4,
+        "truck": 3,
+        "bicycle": 1
+      },
+      "count": 13,
+      "active": 14,
+      "crossings": 0
+    },
+    {
+      "t": 0.33,
+      "visible": {
+        "bus": 5,
+        "car": 2,
+        "truck": 3,
+        "motorcycle": 1
+      },
+      "count": 11,
+      "active": 14,
+      "crossings": 0
+    },
+    {
+      "t": 0.5,
+      "visible": {
+        "bus": 4,
+        "car": 3,
+        "truck": 4
+      },
+      "count": 11,
+      "active": 13,
+      "crossings": 0
+    },
+    {
+      "t": 0.67,
+      "visible": {
+        "bus": 4,
+        "truck": 3,
+        "car": 3,
+        "motorcycle": 2
+      },
+      "count": 12,
+      "active": 14,
+      "crossings": 0
+    },
+    {
+      "t": 0.83,
+      "visible": {
+        "bus": 4,
+        "truck": 3,
+        "car": 3
+      },
+      "count": 10,
+      "active": 14,
+      "crossings": 0
+    },
+    {
+      "t": 1.0,
+      "visible": {
+        "bus": 4,
+        "car": 1,
+        "truck": 3
+      },
+      "count": 8,
+      "active": 13,
+      "crossings": 0
+    },
+    {
+      "t": 1.17,
+      "visible": {
+        "bus": 5,
+        "truck": 2
+      },
+      "count": 7,
+      "active": 11,
+      "crossings": 1
+    },
+    {
+      "t": 1.33,
+      "visible": {
+        "bus": 4,
+        "truck": 2,
+        "motorcycle": 2,
+        "car": 1
+      },
+      "count": 9,
+      "active": 11,
+      "crossings": 1
+    },
+    {
+      "t": 1.5,
+      "visible": {
+        "bus": 4,
+        "truck": 4,
+        "motorcycle": 1,
+        "car": 3
+      },
+      "count": 12,
+      "active": 13,
+      "crossings": 2
+    },
+    {
+      "t": 1.67,
+      "visible": {
+        "bus": 4,
+        "truck": 4,
+        "motorcycle": 1,
+        "car": 1
+      },
+      "count": 10,
+      "active": 13,
+      "crossings": 2
+    },
+    {
+      "t": 1.83,
+      "visible": {
+        "bus": 4,
+        "truck": 4,
+        "car": 1,
+        "motorcycle": 1
+      },
+      "count": 10,
+      "active": 12,
+      "crossings": 2
+    }
+  ],
+  "crossings": [
+    {
+      "t": 1.17,
+      "track_id": 12,
+      "cls": "bus",
+      "dir": "down"
+    },
+    {
+      "t": 1.5,
+      "track_id": 0,
+      "cls": "bus",
+      "dir": "down"
+    }
+  ],
+  "profile": [
+    {
+      "t": 0,
+      "mean_visible": 10.416666666666666,
+      "demand_index": 1.0
+    }
+  ],
+  "video_file": "annotated.webm",
+  "scope": "recorded offline inference; detector counts, not accuracy or surveyed flow",
+  "dfine_preset": "dfine_nano_coco",
+  "input_sha256": "2705da0762e29da5b1b1b6000d487b839cd906f05bd7569a0aa2da64043ebdba",
+  "software": {
+    "opencv-python-headless": "4.14.0.94",
+    "numpy": "2.5.5"
+  },
+  "model_sha256": {
+    "model.weights.h5": "305e47be7e2007eea751180aa77b1b3751cc8d993e3e9611fa3dd64eb4f0b4b4"
+  }
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+tensorflow>=2.20,<2.22
+keras>=3.12,<4
+keras-hub>=0.23,<1
