@@ -4,6 +4,28 @@ Integrated Bengaluru signal-timing research application: preserved SignalIQ v2 d
 
 The project lives entirely in this directory. Frontend and backend are separate. Original research PDFs are unchanged. Marathahalli and the synthetic ambulance network were reconstructed with user approval because original network files were unavailable. Historical study evidence and new computations are labelled separately; matching historical numbers is not claimed.
 
+## Demo
+
+### Camera-measured demand
+
+![Recorded Trinity Circle traffic and measured vehicle demand profile](docs/images/camera-demand.png)
+
+### Demand-aware signal retiming
+
+![SUMO evaluation comparing fixed-time and camera-retimed signal plans](docs/images/demand-retiming-results.png)
+
+### Ambulance priority and queue recovery
+
+![SignalIQ ambulance-priority and queue-recovery simulation](docs/images/ambulance-priority-recovery.png)
+
+### Silk Board service-road scenario
+
+![Simplified Silk Board simulation network with a ramp and service-road segment](docs/images/silk-board-scenario.png)
+
+### Bengaluru road-speed estimates
+
+![TomTom estimated traffic speeds at six Bengaluru locations](docs/images/live-traffic-speeds.png)
+
 ## Run on this Windows workspace
 
 Backend, terminal 1:
